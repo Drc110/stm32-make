@@ -1,0 +1,21 @@
+
+#include "main.h"
+
+int main(void)
+{
+	//pc6
+	RCC->AHB2ENR |= RCC_AHB2ENR_GPIOCEN;
+
+    GPIOC->OTYPER &= ~GPIO_OTYPER_OT6;
+    GPIOC->PUPDR &= ~GPIO_PUPDR_PUPDR6_0;
+	GPIOC->PUPDR &= ~GPIO_PUPDR_PUPDR6_1;
+    GPIOC->MODER &= ~GPIO_MODER_MODER6_1;
+	GPIOC->MODER |= GPIO_MODER_MODER6_0;
+
+	while (1)
+	{
+		GPIOC->BSRR = (GPIOC->ODR & GPIO_ODR_OD6) ? GPIO_BSRR_BR6 : GPIO_BSRR_BS6;
+		for(uint32_t i = 0; i < 1600000; i++){}
+	}
+}
+

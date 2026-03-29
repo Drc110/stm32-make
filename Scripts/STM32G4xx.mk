@@ -1,0 +1,15 @@
+#DEVICE
+MCU_SERIES = STM32G431
+MCU_VERSION = CBU
+
+#DEVICE_FLAGS
+MCU_DEF_CMSIS = STM32G431xx
+MCPU = cortex-m4
+MFPU = fpv4-sp-d16
+MFLOAT = hard
+
+#ESSENTIAL DIR'S
+CMSIS_INC_DIRS = CMSIS/Include CMSIS/Devices/STM32G4xx/Inc CMSIS/Devices/STM32G4xx/Inc/STM32G431xx
+CMSIS_SRC_FILES = CMSIS/Devices/STM32G4xx/Src/system_stm32g4xx.c CMSIS/Devices/Src/syscalls.c CMSIS/Devices/Src/sysmem.c
+ASM = Startup/startup_stm32g431cbux.s
+LD = Startup/STM32G431CBUX_FLASH.ld
